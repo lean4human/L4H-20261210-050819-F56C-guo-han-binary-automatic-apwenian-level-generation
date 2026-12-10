@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive expansions start with 1. A fresh start state and a dedicated state reached on the initial 0 can realize the required output at zero under either encoding while retaining each positive run.",
+      "clause": "binary_automatic_input",
+      "conclusion": "For each u satisfying automaticity and apwenianness, the target supplies the requested representation. The input DFA and output map are witnesses to automaticity.",
+      "definitions": "The natural bound u n < 2 gives precisely the binary range. A finite DFA with a state output map computes the required finite-state function of the base-two digits.",
+      "dependencies": "Section 2 defines automaticity as a finite-state function of the base expansion. Section 2 item (6) specifies canonical base representations. Lean uses its DFA evaluation and natural binary digits.",
+      "hypotheses": "Binary range and an output automaton form the automaticity hypothesis. The positive inputs are read in most-significant-first order.",
+      "nonvacuity": "The period-doubling sequence in §3 Example 2 and §5.1 Example 6 satisfies both hypotheses and gives a concrete input.",
+      "quantifiers": "The target quantifies over every natural-indexed u before choosing the witnesses. For each automatic u a finite machine and one zero encoding work for every n.",
+      "scope_and_credit": "Guo and Han quantify over all binary 2-automatic apwenian sequences in Conjecture 1. A state output map retains the general automatic class named there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0, the recurrence says that u(1)+u(2) is odd. Both child offsets match the zero-based indexing in the manuscript.",
+      "clause": "apwenian_recurrence",
+      "conclusion": "The conjunction supplies the apwenian hypothesis for the representation implication. The final parity clause separately compares v with u.",
+      "definitions": "Definition 1 uses the same initial condition and the congruence of the parent at n with the sum at its two child indices 2n+1 and 2n+2.",
+      "dependencies": "The source is Definition 1 and Formula (1). Lean uses natural addition, multiplication and remainder by 2 for the two sides of the congruence.",
+      "hypotheses": "Lean conjoins u 0 = 1 with equality of remainders modulo 2 between the parent value and the two-child sum for each n.",
+      "nonvacuity": "The period-doubling sequence starts with 1 and satisfies Formula (1) by the recurrences displayed in §3 Example 2.",
+      "quantifiers": "The value at index zero is required to be 1, and the recurrence is required at every natural index n, including that root index.",
+      "scope_and_credit": "Guo and Han use apwenianness as an input condition in Conjecture 1. Their Definition 1 is carried directly into the frozen assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural alphabet can contain zero under the convention on page 2. Membership of 1 ensures the alphabet is nonempty.",
+      "clause": "finite_alphabet_with_one",
+      "conclusion": "The witness is a finite natural alphabet containing 1, as assumed by the paper’s level construction on page 6.",
+      "definitions": "Finset ℕ is a finite subset of the nonnegative integers. The membership of 1 supplies the root used in the definition of φ.",
+      "dependencies": "Section 2 specifies finite natural alphabets. Section 3 assumes 1 ∈ Σ when forming φ, so Finset and the explicit membership encode both conditions.",
+      "hypotheses": "The alphabet is chosen after the input hypotheses are given. Containing the root letter 1 constrains this existential witness.",
+      "nonvacuity": "Example 5 uses the finite alphabet {0,1,3}, which contains 1 and contains more than one odd letter.",
+      "quantifiers": "For each admissible u the target chooses one finite alphabet before choosing a directive. Every level uses that same alphabet.",
+      "scope_and_credit": "Conjecture 1 permits an alphabet chosen for the input. Guo and Han illustrate the use of additional letters in Example 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A length-two word can repeat a letter. Level j = 0 is included, and only letters in the alphabet are used by ordered substitution.",
+      "clause": "sum_equivalent_directive",
+      "conclusion": "For every j, the image conditions express precisely membership of the level morphism in the paper’s A(Σ).",
+      "definitions": "A length-two list gives the ordered word of entries b,c. Both entries lie in the alphabet, and their sum has the same remainder modulo 2 as a.",
+      "dependencies": "The paper’s free-monoid morphism acts letterwise. Lean lists express the ordered images, their lengths, the membership of their entries and their sums.",
+      "hypotheses": "Alphabet membership is the premise on a. Each level receives a total letter map whose restriction to the alphabet is the required map on letters.",
+      "nonvacuity": "The page 6 images 1 ↦ 30, 0 ↦ 31, 3 ↦ 01 in Example 5 have length two, stay in {0,1,3} and meet the congruence.",
+      "quantifiers": "At every level j, each a in the chosen alphabet has an image satisfying the length, alphabet membership and sum congruence conditions.",
+      "scope_and_credit": "Guo and Han ask for a sequence over A(Σ). The target allows the choice of morphism to vary with j while keeping the alphabet fixed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Level zero has one letter. Level one consists of σ_0 applied to 1, providing the first two children at indices 1 and 2.",
+      "clause": "seeded_ordered_levels",
+      "conclusion": "This gives the exact successor word X_(j+1) from X_j as required by the construction, in the original left-to-right order.",
+      "definitions": "Lean [1] is the single-letter word (1). List.flatMap gives the result of replacing each letter and concatenating its ordered image.",
+      "dependencies": "Section 3 defines the successor words on page 6. Natural-number recursion and List.flatMap implement that construction in Lean.",
+      "hypotheses": "The seed belongs to the alphabet and the images preserve alphabet membership, so the recursion remains within the source word domain.",
+      "nonvacuity": "The seed has length one and each image has length two. The length of X_j is therefore 2^j, so every level has letters.",
+      "quantifiers": "Level zero is fixed, and for every j the next word is defined using the same directive at level j on all letters of the current word.",
+      "scope_and_credit": "The level construction in Guo and Han’s Formula (2) extends to A(Σ) on page 6. The target follows that extended construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 0 the prefix is empty, and j = 1 contains just the root. The strict inequality for coverage expresses zero-based indexing within a list.",
+      "clause": "infinite_concatenation",
+      "conclusion": "Exact prefix equality and index coverage express the infinite concatenation φ. Together they fix every letter and its position.",
+      "definitions": "The prefix at j consists of X_0 through X_(j−1). List.ofFn takes the same number of entries from v and compares those ordered lists.",
+      "dependencies": "Page 6 defines φ by level-order concatenation. Lean append preserves that order, and List.ofFn with Fin makes prefix agreement exact.",
+      "hypotheses": "The seed and 2-uniform images make the ordered prefixes nested with increasing and unbounded lengths.",
+      "nonvacuity": "The first j levels have 2^j − 1 entries, since the levels double from a single root. In particular every natural index eventually lies in one.",
+      "quantifiers": "One sequence v agrees with the exact concatenated prefix for every j. Each natural index n lies within at least one of these prefixes.",
+      "scope_and_credit": "This is Guo and Han’s φ on page 6. Membership of the infinite result in Σ follows at each index from coverage and closure of the finite words.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the generated value is exactly 1 by the first word, agreeing with u(0). The index condition covers the endpoints of each finite level.",
+      "clause": "all_index_parity",
+      "conclusion": "The conclusion is the all-index projection u = φ(σ) modulo 2, in the direction from an admissible input to a representing directive.",
+      "definitions": "Since u takes only the values 0 and 1, it equals its own remainder modulo 2. Thus the equality v n % 2 = u n encodes the displayed congruence.",
+      "dependencies": "Section 2 specifies the meaning of congruence and its coordinatewise use on words. Conjecture 1 applies it to φ and the input sequence.",
+      "hypotheses": "The binary range is essential for writing the right-hand side directly as u n. The generation relation separately determines which v is used.",
+      "nonvacuity": "Example 5 obtains the sequence of Example 4 by just such an all-index modulo-two projection. The target requires it for every admissible u.",
+      "quantifiers": "For every natural n, the same generated v lies in the chosen alphabet and has the same parity as u at that index.",
+      "scope_and_credit": "The conclusion is Guo and Han’s Conjecture 1. The registered TrureTuring theorem gives a constant directive meeting its full conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7634d7b4b63cf60be3415e4c91c1290d40f96741f03d5069414559ab13b8ab1d",
+  "repository": "lean4human/L4H-20261210-050819-F56C-guo-han-binary-automatic-apwenian-level-generation",
+  "reviewer_operation": "site-review-yGI4tvGMeJYF-fj1x3b9wsUqBJ4qX7Bd7U9sVUlV_e4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The initial value and universal recurrence follow Definition 1. Section 2 gives automaticity and the natural index and alphabet conventions. The construction on page 6 specifies an alphabet containing 1, a directive of two-letter closed sum-equivalent images, the seed and ordered substitution, and the infinite concatenation. Conjecture 1 requires its parity projection at every index of every admissible input. The frozen goal accounts for each clause.",
+  "source_digest": "e17f17822b62748ce244a7efdcd6517fc2a416ec373005417ee8f5a082e6fdf8",
+  "target_id": "proposition"
+}

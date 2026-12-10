@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$u$ takes values in $\\{0,1\\}$. Being 2-automatic means that a deterministic finite automaton with output computes $u(n)$ from the canonical binary expansion of $n$, read most significant digit first.",
+      "id": "binary_automatic_input",
+      "lean_fragment": "def guoHanIsBinaryAutomatic (u : ℕ → ℕ) : Prop :=\n  (∀ n, u n < 2) ∧\n    ∃ (Q : Type) (_ : Fintype Q) (machine : DFA ℕ Q) (output : Q → ℕ),\n      ∃ zeroDigit : Bool, ∀ n, output (machine.eval (guoHanBinaryInput zeroDigit n)) = u n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The apwenian conditions are $u(0)=1$ and $u(n)\\equiv u(2n+1)+u(2n+2)\\pmod{2}$ for every $n\\ge 0$.",
+      "id": "apwenian_recurrence",
+      "lean_fragment": "def guoHanIsApwenian (u : ℕ → ℕ) : Prop :=\n  u 0 = 1 ∧ ∀ n, u n % 2 = (u (2 * n + 1) + u (2 * n + 2)) % 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a finite alphabet $\\Sigma\\subseteq\\mathbb N$ with $1\\in\\Sigma$ and a sequence of morphisms $(\\sigma_j)_{j\\ge 0}$ on $\\Sigma$ with the following properties.",
+      "id": "finite_alphabet_with_one",
+      "lean_fragment": "∃ alphabet : Finset ℕ, 1 ∈ alphabet ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $j\\ge 0$ and $a\\in\\Sigma$, the word $\\sigma_j(a)$ consists of exactly two letters $b,c\\in\\Sigma$ with $b+c\\equiv a\\pmod{2}$.",
+      "id": "sum_equivalent_directive",
+      "lean_fragment": "∃ directive : ℕ → ℕ → List ℕ,\n        (∀ j a, a ∈ alphabet →\n          (directive j a).length = 2 ∧\n          (∀ b ∈ directive j a, b ∈ alphabet) ∧\n          (directive j a).sum % 2 = a % 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Starting from the one-letter word $X_0=(1)$, let $X_{j+1}=\\sigma_j(X_j)$ by replacing each letter and concatenating the images in order.",
+      "id": "seeded_ordered_levels",
+      "lean_fragment": "def guoHanLevel (directive : ℕ → ℕ → List ℕ) : ℕ → List ℕ\n  | 0 => [1]\n  | j + 1 => (guoHanLevel directive j).flatMap (directive j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $X_{j+1}=\\sigma_j(X_j)$ by replacing each letter and concatenating the images in order. Then the infinite concatenation $v=X_0X_1X_2\\cdots$",
+      "id": "infinite_concatenation",
+      "lean_fragment": "def guoHanLevelPrefix (directive : ℕ → ℕ → List ℕ) : ℕ → List ℕ\n  | 0 => []\n  | j + 1 => guoHanLevelPrefix directive j ++ guoHanLevel directive j\n\n/-- The concatenated levels give arbitrarily long exact prefixes of v. -/\ndef guoHanGenerates (directive : ℕ → ℕ → List ℕ) (v : ℕ → ℕ) : Prop :=\n  (∀ j, List.ofFn (fun i : Fin (guoHanLevelPrefix directive j).length => v i) =\n    guoHanLevelPrefix directive j) ∧\n  ∀ n, ∃ j, n < (guoHanLevelPrefix directive j).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then the infinite concatenation $v=X_0X_1X_2\\cdots$ satisfies $v(n)\\equiv u(n)\\pmod{2}$ for every $n\\ge 0$.",
+      "id": "all_index_parity",
+      "lean_fragment": "∃ v : ℕ → ℕ, guoHanGenerates directive v ∧\n          (∀ n, v n ∈ alphabet) ∧ (∀ n, v n % 2 = u n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c83be8d7c3e67188794534a4cd1bb80011cc4c7f",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks for this representation for every binary 2-automatic apwenian sequence. The Lean goal records the ordered two-letter images, sum congruence, exact level prefixes and parity at all indices.",
+      "credit": "Ying-Jun Guo and Guo-Niu Han pose Conjecture 1 in §3 of the author manuscript dated 30 November 2024. The registered TrureTuring theorem GuoHanGeneration.result supplies a single morphism used at every level.",
+      "motivation": "Guo and Han’s Example 4 shows that binary letters can be insufficient for their level construction. Example 5 recovers that sequence by building levels over a larger alphabet and reducing each entry modulo two.",
+      "statement": "For every binary 2-automatic apwenian sequence $u$, prove that there exist a finite alphabet $\\Sigma\\subseteq\\mathbb N$ with $1\\in\\Sigma$ and a sequence of morphisms $(\\sigma_j)_{j\\ge 0}$ on $\\Sigma$ with the following properties. For every $j\\ge 0$ and $a\\in\\Sigma$, the word $\\sigma_j(a)$ consists of exactly two letters $b,c\\in\\Sigma$ with $b+c\\equiv a\\pmod{2}$. Starting from the one-letter word $X_0=(1)$, let $X_{j+1}=\\sigma_j(X_j)$ by replacing each letter and concatenating the images in order. Then the infinite concatenation $v=X_0X_1X_2\\cdots$ satisfies $v(n)\\equiv u(n)\\pmod{2}$ for every $n\\ge 0$.",
+      "title": "Guo–Han Conjecture 1 on level generation of binary 2-automatic apwenian sequences"
+    },
+    "zh": {
+      "contribution": "命题要求每个 2-自动二元 Apwenian 序列都具有这种表示。冻结 Lean 目标刻画有序的双字母像、像中两个字母之和的模 2 同余、逐层拼接的准确前缀和所有下标上的奇偶性。",
+      "credit": "Ying-Jun Guo 与 Guo-Niu Han 在署期 2024 年 11 月 30 日的作者稿第 3 节提出猜想 1。TrureTuring 已登记的 GuoHanGeneration.result 提供逐层重复使用的一条态射，解答完整猜想。",
+      "motivation": "作者在例 4 中说明二元字母表可能不足以进行逐层构造，并在例 5 中通过扩大字母表和逐项取模 2 得到同一序列。",
+      "statement": "证明对任意 2-自动二元 Apwenian 序列 $u$，存在包含 $1$ 的有限字母表 $\\Sigma\\subseteq\\mathbb N$ 及其上的一列态射 $(\\sigma_j)_{j\\ge 0}$，满足下列条件。对每个 $j\\ge 0$ 和 $a\\in\\Sigma$，词 $\\sigma_j(a)$ 恰由两个字母 $b,c\\in\\Sigma$ 组成，且 $b+c\\equiv a\\pmod{2}$。从单字母词 $X_0=(1)$ 出发，按原有顺序替换并拼接每个字母的像，得到 $X_{j+1}=\\sigma_j(X_j)$。则无限拼接所得序列 $v=X_0X_1X_2\\cdots$ 对每个 $n\\ge 0$ 均满足 $v(n)\\equiv u(n)\\pmod{2}$。",
+      "title": "Guo–Han 猜想 1：2-自动二元 Apwenian 序列的逐层生成"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-050819-F56C-guo-han-binary-automatic-apwenian-level-generation",
+  "review_scope": {
+    "boundary_cases": "The two encodings of zero give the same class of input sequences by a finite adjustment to the initial state. The first level is [1], the zeroth prefix is empty, and the recurrence and projection include index zero.",
+    "correspondence": {
+      "conclusion": "A finite natural alphabet containing 1 and a sequence of sum-equivalent 2-uniform morphisms give a level word whose parity equals the input value at every index.",
+      "correspondence": "A DFA and its output map encode the input hypothesis. List length, membership and sum express A(Σ). Exact, unbounded ordered prefixes encode the infinite word φ.",
+      "definitions": "Definition 1 gives the apwenian recurrence and root. Section 2 supplies finite-state automaticity and word morphisms. Page 6 defines A(Σ) and φ.",
+      "hypotheses": "The input is a natural-indexed binary sequence satisfying finite-state base-two automaticity and the normalized apwenian recurrence.",
+      "reviewer": "site-review-yGI4tvGMeJYF-fj1x3b9wsUqBJ4qX7Bd7U9sVUlV_e4",
+      "scope": "The target preserves the full representation direction in Conjecture 1, with a finite alphabet chosen for each input and a directive that may vary with the level.",
+      "source_statement": "The reviewed proposition is Conjecture 1 in §3, printed and PDF page 6 of the Guo–Han author manuscript. The preceding construction and §1–2 supply its terms."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses finite types, DFA evaluation, finite sets, lists and natural remainders. The proof separately pins the registered TrureTuring theorem.",
+    "domains": "All indices and letters are nonnegative integers, and the input values are 0 and 1. One finite natural alphabet is shared by every level of a directive.",
+    "nonvacuity": "The period-doubling sequence from Example 2 is binary, 2-automatic and apwenian. Each level doubles in length beginning at the root, so its prefixes cover every natural index.",
+    "preparer": "site-publication-c83be8d7c3e67188794534a4cd1bb80011cc4c7f",
+    "reviewer": "site-review-yGI4tvGMeJYF-fj1x3b9wsUqBJ4qX7Bd7U9sVUlV_e4",
+    "source_sha256": "e17f17822b62748ce244a7efdcd6517fc2a416ec373005417ee8f5a082e6fdf8",
+    "target_digest": "539ef986942327341035aea4da9f273ce854510cbdac8bc56e629008767d6fa0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ying-Jun Guo",
+      "Guo-Niu Han"
+    ],
+    "locator": "Author manuscript, printed p. 6 (PDF p. 6), §3, Conjecture 1 and the preceding definition of the sum-equivalent morphisms and the construction of φ. The apwenian recurrence and 2-automaticity are defined on pp. 1 and 2.",
+    "path": "README.md",
+    "prior_credit": "Guo and Han posed Conjecture 1 in the cited manuscript. The TrureTuring theorem GuoHanGeneration.result proves the full representation with one morphism used at every level, which supplies the sequence of morphisms allowed in Conjecture 1.",
+    "revision": "c83be8d7c3e67188794534a4cd1bb80011cc4c7f",
+    "sha256": "e17f17822b62748ce244a7efdcd6517fc2a416ec373005417ee8f5a082e6fdf8"
+  },
+  "source_digest": "e17f17822b62748ce244a7efdcd6517fc2a416ec373005417ee8f5a082e6fdf8",
+  "sources": {
+    "README.md": {
+      "sha256": "e17f17822b62748ce244a7efdcd6517fc2a416ec373005417ee8f5a082e6fdf8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Canonical binary digits in reading order, with two conventions for zero. -/\ndef guoHanBinaryInput (zeroDigit : Bool) (n : ℕ) : List ℕ :=\n  if n = 0 then if zeroDigit then [0] else [] else (Nat.digits 2 n).reverse\n\n/-- A finite automaton with an output map computes the binary sequence. -/\ndef guoHanIsBinaryAutomatic (u : ℕ → ℕ) : Prop :=\n  (∀ n, u n < 2) ∧\n    ∃ (Q : Type) (_ : Fintype Q) (machine : DFA ℕ Q) (output : Q → ℕ),\n      ∃ zeroDigit : Bool, ∀ n, output (machine.eval (guoHanBinaryInput zeroDigit n)) = u n\n\n/-- The initial value and recurrence of an apwenian sequence. -/\ndef guoHanIsApwenian (u : ℕ → ℕ) : Prop :=\n  u 0 = 1 ∧ ∀ n, u n % 2 = (u (2 * n + 1) + u (2 * n + 2)) % 2\n\n/-- Successive words built by applying the indicated morphism to each letter. -/\ndef guoHanLevel (directive : ℕ → ℕ → List ℕ) : ℕ → List ℕ\n  | 0 => [1]\n  | j + 1 => (guoHanLevel directive j).flatMap (directive j)\n\n/-- The first j whole levels concatenated in their original order. -/\ndef guoHanLevelPrefix (directive : ℕ → ℕ → List ℕ) : ℕ → List ℕ\n  | 0 => []\n  | j + 1 => guoHanLevelPrefix directive j ++ guoHanLevel directive j\n\n/-- The concatenated levels give arbitrarily long exact prefixes of v. -/\ndef guoHanGenerates (directive : ℕ → ℕ → List ℕ) (v : ℕ → ℕ) : Prop :=\n  (∀ j, List.ofFn (fun i : Fin (guoHanLevelPrefix directive j).length => v i) =\n    guoHanLevelPrefix directive j) ∧\n  ∀ n, ∃ j, n < (guoHanLevelPrefix directive j).length\n\n/-- Guo and Han, Conjecture 1. The directive may vary from level to level. -/\ndef wishpool_target_prop : Prop :=\n  ∀ u : ℕ → ℕ, guoHanIsBinaryAutomatic u → guoHanIsApwenian u →\n    ∃ alphabet : Finset ℕ, 1 ∈ alphabet ∧\n      ∃ directive : ℕ → ℕ → List ℕ,\n        (∀ j a, a ∈ alphabet →\n          (directive j a).length = 2 ∧\n          (∀ b ∈ directive j a, b ∈ alphabet) ∧\n          (directive j a).sum % 2 = a % 2) ∧\n        ∃ v : ℕ → ℕ, guoHanGenerates directive v ∧\n          (∀ n, v n ∈ alphabet) ∧ (∀ n, v n % 2 = u n)\n",
+    "state": "preparing",
+    "target_digest": "539ef986942327341035aea4da9f273ce854510cbdac8bc56e629008767d6fa0"
+  },
+  "target_id": "proposition"
+}
