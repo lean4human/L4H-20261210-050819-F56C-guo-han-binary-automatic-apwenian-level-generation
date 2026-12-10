@@ -24,6 +24,30 @@
           "value": "该猜想先在有限字母表上逐层生成，再对每一项取模 2，从而将论文的构造推广到所有 2-自动二元 Apwenian 序列。"
         }
       },
+      "review": {
+        "boundary_cases": "The two encodings of zero give the same class of input sequences by a finite adjustment to the initial state. The first level is [1], the zeroth prefix is empty, and the recurrence and projection include index zero.",
+        "correspondence": {
+          "conclusion": "A finite natural alphabet containing 1 and a sequence of sum-equivalent 2-uniform morphisms give a level word whose parity equals the input value at every index.",
+          "correspondence": "A DFA and its output map encode the input hypothesis. List length, membership and sum express A(Σ). Exact, unbounded ordered prefixes encode the infinite word φ.",
+          "definitions": "Definition 1 gives the apwenian recurrence and root. Section 2 supplies finite-state automaticity and word morphisms. Page 6 defines A(Σ) and φ.",
+          "hypotheses": "The input is a natural-indexed binary sequence satisfying finite-state base-two automaticity and the normalized apwenian recurrence.",
+          "reviewer": "site-review-yGI4tvGMeJYF-fj1x3b9wsUqBJ4qX7Bd7U9sVUlV_e4",
+          "scope": "The target preserves the full representation direction in Conjecture 1, with a finite alphabet chosen for each input and a directive that may vary with the level.",
+          "source_statement": "The reviewed proposition is Conjecture 1 in §3, printed and PDF page 6 of the Guo–Han author manuscript. The preceding construction and §1–2 supply its terms."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses finite types, DFA evaluation, finite sets, lists and natural remainders. The proof separately pins the registered TrureTuring theorem.",
+        "domains": "All indices and letters are nonnegative integers, and the input values are 0 and 1. One finite natural alphabet is shared by every level of a directive.",
+        "evidence": {
+          "audit_sha256": "3b0a055832a1ee1b37c257a0218b847a9e46b0d62d10e4b343180ddcdc99d35f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7634d7b4b63cf60be3415e4c91c1290d40f96741f03d5069414559ab13b8ab1d"
+        },
+        "nonvacuity": "The period-doubling sequence from Example 2 is binary, 2-automatic and apwenian. Each level doubles in length beginning at the root, so its prefixes cover every natural index.",
+        "preparer": "site-publication-c83be8d7c3e67188794534a4cd1bb80011cc4c7f",
+        "reviewer": "site-review-yGI4tvGMeJYF-fj1x3b9wsUqBJ4qX7Bd7U9sVUlV_e4",
+        "source_sha256": "e17f17822b62748ce244a7efdcd6517fc2a416ec373005417ee8f5a082e6fdf8",
+        "target_digest": "539ef986942327341035aea4da9f273ce854510cbdac8bc56e629008767d6fa0"
+      },
       "source": {
         "authors": [
           "Ying-Jun Guo",
@@ -35,7 +59,7 @@
         "revision": "c83be8d7c3e67188794534a4cd1bb80011cc4c7f",
         "sha256": "e17f17822b62748ce244a7efdcd6517fc2a416ec373005417ee8f5a082e6fdf8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "539ef986942327341035aea4da9f273ce854510cbdac8bc56e629008767d6fa0"
     }
   }
