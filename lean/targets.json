@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-050819-F56C-guo-han-binary-automatic-apwenian-level-generation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every binary 2-automatic apwenian sequence $u$, prove that there exist a finite alphabet $\\Sigma\\subseteq\\mathbb N$ with $1\\in\\Sigma$ and a sequence of morphisms $(\\sigma_j)_{j\\ge 0}$ on $\\Sigma$ with the following properties. For every $j\\ge 0$ and $a\\in\\Sigma$, the word $\\sigma_j(a)$ consists of exactly two letters $b,c\\in\\Sigma$ with $b+c\\equiv a\\pmod{2}$. Starting from the one-letter word $X_0=(1)$, let $X_{j+1}=\\sigma_j(X_j)$ by replacing each letter and concatenating the images in order. Then the infinite concatenation $v=X_0X_1X_2\\cdots$ satisfies $v(n)\\equiv u(n)\\pmod{2}$ for every $n\\ge 0$.",
+          "title": "Guo–Han Conjecture 1 on level generation of binary 2-automatic apwenian sequences",
+          "value": "The conjecture extends the level construction in the paper to every binary 2-automatic apwenian sequence by allowing a finite alphabet before projection modulo two."
+        },
+        "zh": {
+          "statement": "证明对任意 2-自动二元 Apwenian 序列 $u$，存在包含 $1$ 的有限字母表 $\\Sigma\\subseteq\\mathbb N$ 及其上的一列态射 $(\\sigma_j)_{j\\ge 0}$，满足下列条件。对每个 $j\\ge 0$ 和 $a\\in\\Sigma$，词 $\\sigma_j(a)$ 恰由两个字母 $b,c\\in\\Sigma$ 组成，且 $b+c\\equiv a\\pmod{2}$。从单字母词 $X_0=(1)$ 出发，按原有顺序替换并拼接每个字母的像，得到 $X_{j+1}=\\sigma_j(X_j)$。则无限拼接所得序列 $v=X_0X_1X_2\\cdots$ 对每个 $n\\ge 0$ 均满足 $v(n)\\equiv u(n)\\pmod{2}$。",
+          "title": "Guo–Han 猜想 1：2-自动二元 Apwenian 序列的逐层生成",
+          "value": "该猜想先在有限字母表上逐层生成，再对每一项取模 2，从而将论文的构造推广到所有 2-自动二元 Apwenian 序列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ying-Jun Guo",
+          "Guo-Niu Han"
+        ],
+        "locator": "Author manuscript, printed p. 6 (PDF p. 6), §3, Conjecture 1 and the preceding definition of the sum-equivalent morphisms and the construction of φ. The apwenian recurrence and 2-automaticity are defined on pp. 1 and 2.",
+        "path": "README.md",
+        "prior_credit": "Guo and Han posed Conjecture 1 in the cited manuscript. The TrureTuring theorem GuoHanGeneration.result proves the full representation with one morphism used at every level, which supplies the sequence of morphisms allowed in Conjecture 1.",
+        "revision": "c83be8d7c3e67188794534a4cd1bb80011cc4c7f",
+        "sha256": "e17f17822b62748ce244a7efdcd6517fc2a416ec373005417ee8f5a082e6fdf8"
+      },
+      "state": "preparing",
+      "target_digest": "539ef986942327341035aea4da9f273ce854510cbdac8bc56e629008767d6fa0"
+    }
+  }
 }
