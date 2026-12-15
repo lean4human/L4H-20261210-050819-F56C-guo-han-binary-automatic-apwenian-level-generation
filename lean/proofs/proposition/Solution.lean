@@ -13,5 +13,26 @@ theorem wishpool_solution : wishpool_target_prop := by
     ⟨hBinary, Q, hFinite, outputMachine, zeroDigit, hRun⟩
   obtain ⟨alphabet, hOne, morphism, v, hGenerated, hAlphabet, hParity, _⟩ :=
     GuoHanGeneration.result u hAutomatic' hApwenian
-  exact ⟨alphabet, hOne, fun _ => morphism.val, fun _ => morphism.property,
-    v, hGenerated, hAlphabet, hParity⟩
+  let directive : ℕ → ℕ → List ℕ := fun _ => morphism.val
+  have hLevel (j : ℕ) :
+      guoHanLevel directive j = GuoHanGeneration.level directive j := by
+    induction j with
+    | zero => rfl
+    | succ j ih => rw [guoHanLevel, GuoHanGeneration.level, ih]
+  have hPrefix (j : ℕ) :
+      guoHanLevelPrefix directive j = GuoHanGeneration.levelPrefix directive j := by
+    induction j with
+    | zero => rfl
+    | succ j ih => rw [guoHanLevelPrefix, GuoHanGeneration.levelPrefix, ih, hLevel j]
+  have hGenerates : guoHanGenerates directive v := by
+    constructor
+    · intro j
+      rw [hPrefix j]
+      exact hGenerated.1 j
+    · intro n
+      obtain ⟨j, hj⟩ := hGenerated.2 n
+      refine ⟨j, ?_⟩
+      rw [hPrefix j]
+      exact hj
+  exact ⟨alphabet, hOne, directive, fun _ => morphism.property,
+    v, hGenerates, hAlphabet, hParity⟩
